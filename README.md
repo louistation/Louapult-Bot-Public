@@ -1,38 +1,50 @@
 # Louapult Bot
 
-A crypto market report and chat bot for Telegram groups.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Role](https://img.shields.io/badge/Role-Market%20Intelligence%20%26%20Chat-F59E0B?style=flat-square)
+![Interface](https://img.shields.io/badge/Telegram-Group%20Bot%20%26%20AI-26A5E4?style=flat-square&logo=telegram&logoColor=white)
+![Data](https://img.shields.io/badge/Feed-Live%20Liquidations%20%26%20Derivatives-EF4444?style=flat-square)
+
+A crypto market intelligence, scheduled reporting, and multi-user AI chat bot built for Telegram communities.
 
 Powered by [louistation.xyz](https://louistation.xyz)
 
-> **This repository only shows the project structure.** The source code is private; the `.py` files here contain no code.
+> **Architecture Showcase Only:** The source code is private; the `.py` files in this repository expose the project structure without code.
 
-## Features
+---
 
-- **Scheduled market reports** posted to a Telegram group.
-- **Market data in one place:** price, derivatives, dominance, Fear & Greed and news feeds.
-- **Rule-based signals** computed from that data, shared by the reports and the chat.
-- **Liquidation analysis** from a live exchange-wide feed: where positions have already been liquidated. It is not a predictive heatmap.
-- **AI chat** with a separate conversation history for each user.
-- **Access control and admin commands** for status, on-demand reports and restarts.
+## Core Capabilities
 
-## Structure
+- **Unified Market Aggregator:** Consolidates spot prices, derivatives metrics, market dominance, Fear & Greed index, and curated news feeds into a single context engine.
+- **Rule-Based Signal Layer:** Computes deterministic market signals shared consistently across both scheduled broadcasts and interactive AI replies.
+- **Real-Time Liquidation Analysis:** Processes a live exchange-wide liquidation feed to map price zones where positions have *actually* been wiped out (factual post-liquidation clusters, not speculative heatmaps).
+- **Scheduled Group Briefings:** Automatically publishes structured market snapshots to Telegram groups on configurable schedules.
+- **Context-Isolated Group AI Chat:** Maintains independent conversation histories per user inside shared group chats.
+- **Admin Control Plane:** Built-in role gating for health checks, on-demand report triggers, and service restarts.
 
-```
-Louapult-Bot/
-├── louapult.py       # entry point and admin commands
-├── lou_core.py       # configuration, logging and shared helpers
-├── lou_market.py     # market data and rule-based signals
-├── lou_liq.py        # liquidation feed and price-zone analysis
-├── lou_report.py     # scheduled group reports
-└── lou_chat.py       # chat with users
-```
+---
 
-## Deployment and security
+## System Architecture
 
-- Runs as a service on a dedicated server.
-- Keys and chat settings are stored in a configuration file on the server, never in the source code.
-- Only allowed users and chats can talk to the bot; admin commands are restricted to administrators.
+| Module | Layer | Responsibility |
+| :--- | :--- | :--- |
+| `louapult.py` | Entry & Ops | Bot lifecycle, command routing, and administrator controls |
+| `lou_core.py` | Foundation | Configuration management, structured logging, and shared utilities |
+| `lou_market.py` | Market Engine | Multi-source data ingestion and rule-based signal computation |
+| `lou_liq.py` | Liquidation Stream | Live exchange-wide liquidation tracking and price-zone clustering |
+| `lou_report.py` | Broadcasting | Scheduled market briefings and formatted group delivery |
+| `lou_chat.py` | Conversational AI | Multi-user context management and market-aware chat responses |
 
-## Risk warning
+---
 
-Reports are for information only. Data comes from third parties and can be delayed, incomplete or wrong. Nothing here is financial advice.
+## Deployment & Security
+
+- **Service-Grade Runtime:** Deployed as a background daemon on a dedicated server.
+- **Secret Management:** API keys, tokens, and chat IDs are stored strictly in server-side configuration files, never in source code.
+- **Role-Based Access Control:** Interaction is restricted to whitelisted chats/users, with operational commands locked behind administrator permissions.
+
+---
+
+## Disclaimer
+
+Market briefings and AI responses are provided for informational purposes only. Underlying market and liquidation feeds originate from third-party providers and may experience latency or gaps. Nothing here constitutes financial advice.
